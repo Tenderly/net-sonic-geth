@@ -22,9 +22,9 @@ import (
 	"math/big"
 	"slices"
 
-	"github.com/ethereum/go-ethereum/core/types"
-	"github.com/ethereum/go-ethereum/internal/era"
-	"github.com/ethereum/go-ethereum/rlp"
+	"github.com/tenderly/net-sonic-geth/core/types"
+	"github.com/tenderly/net-sonic-geth/internal/era"
+	"github.com/tenderly/net-sonic-geth/rlp"
 )
 
 // Iterator wraps RawIterator and returns decoded Era1 entries.

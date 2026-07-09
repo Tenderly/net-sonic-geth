@@ -26,14 +26,14 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/core/types"
-	"github.com/ethereum/go-ethereum/crypto"
-	"github.com/ethereum/go-ethereum/eth/tracers"
-	"github.com/ethereum/go-ethereum/eth/tracers/native"
-	"github.com/ethereum/go-ethereum/internal/flags"
-	"github.com/ethereum/go-ethereum/internal/testrand"
-	"github.com/ethereum/go-ethereum/log"
+	"github.com/tenderly/net-sonic-geth/common"
+	"github.com/tenderly/net-sonic-geth/core/types"
+	"github.com/tenderly/net-sonic-geth/crypto"
+	"github.com/tenderly/net-sonic-geth/eth/tracers"
+	"github.com/tenderly/net-sonic-geth/eth/tracers/native"
+	"github.com/tenderly/net-sonic-geth/internal/flags"
+	"github.com/tenderly/net-sonic-geth/internal/testrand"
+	"github.com/tenderly/net-sonic-geth/log"
 	"github.com/urfave/cli/v2"
 )
 
