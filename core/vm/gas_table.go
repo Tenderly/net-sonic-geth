@@ -317,7 +317,10 @@ func gasCreateEip3860(evm *EVM, contract *Contract, stack *Stack, mem *Memory, m
 	if overflow {
 		return 0, ErrGasUintOverflow
 	}
-	if err := CheckMaxInitCodeSize(&evm.chainRules, size, evm.Config.MaxInitCodeSize); err != nil {
+	// Sonic's block-processing interpreter (Tosca SFVM) hardcodes the Ethereum
+	// initcode limit for CREATE/CREATE2; Config.MaxInitCodeSize only applies to
+	// creation transactions.
+	if err := CheckMaxInitCodeSize(&evm.chainRules, size, nil); err != nil {
 		return 0, err
 	}
 	// Since size <= the protocol-defined maximum initcode size limit, these multiplication cannot overflow
@@ -336,7 +339,10 @@ func gasCreate2Eip3860(evm *EVM, contract *Contract, stack *Stack, mem *Memory, 
 	if overflow {
 		return 0, ErrGasUintOverflow
 	}
-	if err := CheckMaxInitCodeSize(&evm.chainRules, size, evm.Config.MaxInitCodeSize); err != nil {
+	// Sonic's block-processing interpreter (Tosca SFVM) hardcodes the Ethereum
+	// initcode limit for CREATE/CREATE2; Config.MaxInitCodeSize only applies to
+	// creation transactions.
+	if err := CheckMaxInitCodeSize(&evm.chainRules, size, nil); err != nil {
 		return 0, err
 	}
 	// Since size <= the protocol-defined maximum initcode size limit, these multiplication cannot overflow

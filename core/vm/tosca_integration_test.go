@@ -148,7 +148,7 @@ func TestCustomCodeSize_MaxCodeSizeIsEnforcedWhenSet(t *testing.T) {
 	}
 }
 
-func TestCustomCodeSize_GasCreateEip3860AllowsCustomMaxInitCodeSize(t *testing.T) {
+func TestCustomCodeSize_GasCreateEip3860IgnoresCustomMaxInitCodeSize(t *testing.T) {
 	customLimit := 100_000
 	tests := map[string]struct {
 		maxInitCodeSize *int
@@ -162,13 +162,13 @@ func TestCustomCodeSize_GasCreateEip3860AllowsCustomMaxInitCodeSize(t *testing.T
 			initCodeSize:  params.MaxInitCodeSize + 1,
 			expectedError: ErrMaxInitCodeSizeExceeded,
 		},
-		"custom initCodeSize limit": {
+		"custom limit does not raise the opcode limit": {
 			maxInitCodeSize: asPointer(customLimit),
-			initCodeSize:    uint64(customLimit),
+			initCodeSize:    params.MaxInitCodeSize,
 		},
-		"custom initCodeSize above limit": {
+		"custom limit, initCodeSize above default limit": {
 			maxInitCodeSize: asPointer(customLimit),
-			initCodeSize:    uint64(customLimit + 1),
+			initCodeSize:    params.MaxInitCodeSize + 1,
 			expectedError:   ErrMaxInitCodeSizeExceeded,
 		},
 	}
