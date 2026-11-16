@@ -19,11 +19,11 @@ package snap
 import (
 	"time"
 
-	"github.com/ethereum/go-ethereum/common"
-	"github.com/ethereum/go-ethereum/log"
-	"github.com/ethereum/go-ethereum/p2p"
-	"github.com/ethereum/go-ethereum/p2p/tracker"
-	"github.com/ethereum/go-ethereum/rlp"
+	"github.com/tenderly/net-sonic-geth/common"
+	"github.com/tenderly/net-sonic-geth/log"
+	"github.com/tenderly/net-sonic-geth/p2p"
+	"github.com/tenderly/net-sonic-geth/p2p/tracker"
+	"github.com/tenderly/net-sonic-geth/rlp"
 )
 
 // Peer is a collection of relevant information we have about a `snap` peer.

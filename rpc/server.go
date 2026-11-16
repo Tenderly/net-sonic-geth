@@ -24,7 +24,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/ethereum/go-ethereum/log"
+	"github.com/tenderly/net-sonic-geth/log"
 	"go.opentelemetry.io/otel/trace"
 )
 
